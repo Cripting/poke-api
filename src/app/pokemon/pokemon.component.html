@@ -1,0 +1,54 @@
+<main class="container">
+    <h1>PokéFusion</h1>
+    <section class="card" *ngIf="fusion() as f">
+      <div class="header">
+        <img *ngIf="f.spriteHint" [src]="f.spriteHint" alt="fusion sprite">
+        <div>
+          <h2>{{ f.name }}</h2>
+          <p class="types">
+            <span *ngFor="let t of f.types" class="type">{{ t }}</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div *ngFor="let k of statKeys()">
+          <label>{{ k }}</label>
+          <div class="bar"><span [style.width.%]="percent(f.stats[k])"></span></div>
+          <small>{{ f.stats[k] }}</small>
+        </div>
+      </div>
+
+      <div class="moves">
+        <h3>Movimientos</h3>
+        <ul><li *ngFor="let m of f.moves">{{ m }}</li></ul>
+      </div>
+
+      <div class="parents">
+        <h3>Padres</h3>
+        <div class="parents-row">
+          <figure *ngFor="let p of f.parents">
+            <img *ngIf="p.sprite" [src]="p.sprite" alt="{{p.name}}">
+            <figcaption>#{{ p.id }} {{ p.name }}</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button (click)="reroll()">Re-fusionar</button>
+        <button (click)="saveFavorite()">Guardar favorito</button>
+      </div>
+    </section>
+
+    <section class="favorites">
+      <h2>Favoritos</h2>
+      <div class="favorites-row" *ngIf="favorites().length; else noFavs">
+        <button class="fav" *ngFor="let f of favorites(); let i = index" (click)="loadFavorite(i)">
+          {{ f.name }} · {{ f.types.join('/') }}
+        </button>
+        <button class="secondary" (click)="clearFavorites()">Limpiar</button>
+      </div>
+      <ng-template #noFavs><p>Sin favoritos aún.</p></ng-template>
+    </section>
+
+  </main>
